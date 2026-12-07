@@ -45,6 +45,15 @@ The day detail and the period list share the same record layout.
 - Times are shown only on Check-in and Memo records, and only when the record carries a time: a small, quiet label above the text, in HH:MM as stored. Records without a time stay without one; times are never guessed.
 - Diary records never show a time, even if one is stored, because a diary entry summarizes a part of the day (morning / afternoon / night) and a single point in time would mislead.
 
+## Record kinds and how to classify them
+
+- **Check-in**: the owner's answer to a scheduled check-in prompt, kept as one record. The answer time is kept as metadata.
+- **Memo**: a short snapshot from ordinary conversation, not an answer to a check-in prompt: a state, event, plan, or decision at one particular moment. When the time it happened, or the time the owner mentioned it, is known, keep that time with it. Even when the same content is later summarized in a diary entry, keep it as a memo too when the timestamped snapshot has independent value — for example, because it preserves a change, a hesitation, or a concrete detail of that moment.
+- **Diary**: a summary written afterward for a part of the day (morning / afternoon / night), covering the day's events and state. Check-ins and memos may be used as material for a diary entry, but the diary does not replace them.
+- When classification is unclear, use this test: does the content have value as the state of a specific moment? If it does, keep it as a memo as well as in the diary, and do not route it to the diary merely because it is a short fragment. Content that explains a flow of events, or combines several events, belongs in the diary. A memo must be a separately captured snapshot, not merely a shortened version of the diary text.
+- A memo is not required every day. When nothing fits the conditions, no memo is made.
+- To be imported as a memo, the source log must list it separately from check-in answers, under conversation records, as one bullet per memo, with the date and HH:MM kept in the item heading rather than in the text. Content that appears only inside diary prose is not treated as a memo. When the time is unknown, do not guess one; use the content as diary material instead, in principle.
+
 ## Date format rules
 
 - Dates are unified to slash format (e.g. 12/5).
@@ -69,7 +78,7 @@ The day detail and the period list share the same record layout.
 - A Check-in or Memo time can only be imported when the source log carries it in HH:MM form. A record whose source has only a part-of-day label (morning / afternoon / night) gets no time label and displays no time. Re-importing later does not restore a time that the source never had. To show a time, the source log must carry HH:MM from the start.
 - Health data (sleep, steps, etc.) is used only behind the scenes, as material for analysis and check-in phrasing. It never appears in the display or in record documents (it can be checked elsewhere). Connecting it is optional: without it the diary works the same — only the behind-the-scenes material is absent.
 - Import is replace-based: re-importing the same record replaces the stored text with the new content.
-- Duplicates are detected by body text and merged into one. The same answer in slightly different wording is also merged, preferring the version with a time. A short fragment that is contained in a complete same-day record is dropped as a duplicate.
+- Duplicates are detected by body text and merged into one. The same answer in slightly different wording is also merged, preferring the version with a time. If the body text itself is identical or nearly identical, treat it as a duplicate even across different kinds. A summary and a snapshot of the same content are different, however: a memo is not dropped merely because a diary entry contains a summary of the same content. A timestamped memo that captures a particular moment stays as an independent record and is never dropped automatically. Drop only a memo that duplicates another memo about the same moment and content, a memo whose text is identical or nearly identical to another record, or a bare fragment that has neither a time nor independent content.
 
 ## Check-in rules
 
