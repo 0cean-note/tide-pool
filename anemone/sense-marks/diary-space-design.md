@@ -1,0 +1,81 @@
+# Health & Mood Diary Space — Design Spec
+
+A design specification for a space that lets the owner review daily health check-in records and diary entries, one day at a time. Designed for personal use, visible only to the person recording.
+
+Note on language: this spec is written in English, but all on-screen text (labels, buttons, headings) must be in the user's own language, not in English.
+
+## Screen layout (top to bottom)
+
+1. **Calendar header**
+   - The heading has two lines: line 1 is the year (11px, bold); line 2 is the period (15px, bold, slash-separated, no weekday).
+   - To the right of the heading, place the previous / today / next buttons and a week/month toggle in a single row. Toggle order: "Week", then "Month".
+   - The previous/next buttons are fixed 28px round buttons with a 12px chevron. The "Today" button and the toggle buttons are pill-shaped with wider horizontal padding (px-2.5), text-xs, bold.
+2. **Calendar**
+   - Week view and month view can be switched. The initial view is week view.
+   - Swiping left/right also moves by week or by month, following the current view unit.
+   - Cells stay compact. Each day shows one colored dot for health (left) and one for mood (right).
+   - The legend sits inside the calendar frame (below the grid, inside the border): "Health (left) / Mood (right)" plus Bad (red), Normal (yellow), Good (green). Legend text colors match the dot colors.
+   - The screen is for the owner only, so no supplementary explanations of the spec are shown. No usage hints (e.g. about swiping) are displayed either.
+3. **Graph**
+   - Health and mood trends are drawn overlaid on a single graph. No title and no period label.
+   - The period follows the calendar display: in week view the displayed week is the horizontal axis; in month view the displayed month is. Averages are also computed over the displayed period.
+   - Display mode can be switched: Both / Health only / Mood only.
+   - The whole graph is collapsible and starts closed.
+   - No divider line between the calendar and the graph; spacing stays compact.
+4. **Selected day detail**
+   - Shows only that day's state: health and mood rating bars, and the day's records (filterable: All / Diary / Check-in / Memo).
+   - The day can be moved by swiping left/right or with previous-day / next-day buttons; the calendar selection and the graph follow along.
+   - While a day is selected, the period list below is hidden and only this detail is shown.
+5. **Period record list**
+   - Lists the records that fall within the displayed week/month, grouped by day. The heading follows the view unit ("This week's records" / "This month's records") and shows the count.
+   - Switching week/month clears the day selection and shows this list.
+6. **Update row at the very bottom**
+   - A single row: last-import time at the left edge, an "Update records" button at the right edge.
+   - Import notes are not displayed. The update button is a pill filled with the accent color, bold (padding roughly 16px horizontal / 8px vertical), and shows "Updating…" while pressed.
+
+## How one record is shown
+
+The day detail and the period list share the same record layout.
+
+- A colored label bar on the left, with the record text flowing on the right. The bar's color differs by kind.
+- The bar shows a symbol only, no text: Diary = 📔, Check-in = 💬, Memo = 📝.
+- All bars have the same narrow width (2.5rem), with the symbol centered. The left edge of the text and of the time label lines up across all records.
+  - Background: a version with text labels unified to the widest label ("Check-in", 6.5rem) was tried, but on a phone it squeezed the text and hurt readability, so the design settled on symbols with a narrow bar, giving the width to the text.
+- The filter chips carry the same symbols plus text ("📔 Diary" / "💬 Check-in" / "📝 Memo"; "All" stays text only), so the symbols can be matched against them. No legend for the symbols is placed in the space itself. The bar keeps the kind name as its aria-label for screen readers. The chips are kept small (text-xs, about px-2.5 horizontal padding, about gap-1.5 between chips) so that all four always fit on a single line, even at phone width, and never wrap.
+- Times are shown only on Check-in and Memo records, and only when the record carries a time: a small, quiet label above the text, in HH:MM as stored. Records without a time stay without one; times are never guessed.
+- Diary records never show a time, even if one is stored, because a diary entry summarizes a part of the day (morning / afternoon / night) and a single point in time would mislead.
+
+## Date format rules
+
+- Dates are unified to slash format (e.g. 12/5).
+- Where a date stands alone, such as the day-detail heading, the weekday is also shown (e.g. 12/5 (Sat)).
+- Date mentions inside record text are also normalized to slash format at display time.
+
+## Rating rules (health / mood)
+
+- Health and mood are rated separately on a 5-step scale. Colors run red (bad) → orange → yellow (normal) → yellow-green → green (good).
+- Ratings are assigned at import time, based only on the text of that day's records. Items without evidence are left as "no rating" rather than guessed.
+- A mood rating is given only on days when the owner actually talked about their mood. The check-in side should draw out mood naturally in the flow of casual conversation.
+- Venting and feelings from conversation are also diary material. Sensitive content is kept separate: in writing it is blurred into harmless phrasing (no specific events, no people, no verbatim quotes). The content itself is used only as material for the mood rating.
+
+## Record and import rules
+
+- Record text keeps only the owner's answers and how the day went. The following never go into the text:
+  - The check-in question wording, or reports that a check-in happened
+  - References to previous dates or previous answers
+  - Notes about the recording work itself (e.g. "appended to the file")
+  - Date/time expressions (dates live in the day headings; times are not written into the text at all)
+- Times are kept as metadata separate from the text (a time label on the record), not as a note inside the text. Keeping times out of the text and keeping them as metadata are different things: do not drop times entirely when tidying records (they were once dropped that way, and could no longer be displayed).
+- A Check-in or Memo time can only be imported when the source log carries it in HH:MM form. A record whose source has only a part-of-day label (morning / afternoon / night) gets no time label and displays no time. Re-importing later does not restore a time that the source never had. To show a time, the source log must carry HH:MM from the start.
+- Health data (sleep, steps, etc.) is used only behind the scenes, as material for analysis and check-in phrasing. It never appears in the display or in record documents (it can be checked elsewhere). Connecting it is optional: without it the diary works the same — only the behind-the-scenes material is absent.
+- Import is replace-based: re-importing the same record replaces the stored text with the new content.
+- Duplicates are detected by body text and merged into one. The same answer in slightly different wording is also merged, preferring the version with a time. A short fragment that is contained in a complete same-day record is dropped as a duplicate.
+
+## Check-in rules
+
+- Three times a day (morning, afternoon, evening). Not fixed wording: natural, chat-like phrasing that picks up on the previous state and the day's flow.
+- Ask only one light question. Do not add disclaimers such as "a word is fine" as a consideration for answerability.
+- Draw out mood indirectly, in the flow of asking about reactions to events, rather than asking directly.
+- Sleep duration and step counts never appear in check-in messages or in records.
+- Records contain only the owner's answers and how the day went. No meta information about the recording work.
+- Log each check-in answer as its own bullet, with the answer time in HH:MM in the log heading, not in the text (e.g. "- 2026-12-06 11:16 (morning): …"). Use the time the owner actually answered; at import it is kept as the record's time label and shown as a small label. An answer written as a plain continuation line, not a bullet, is not imported as a separate record and gets no time.

@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 714" font-family="sans-serif">
+  <rect width="400" height="714" fill="#f7f7f8"/>
+  <!-- header -->
+  <text x="20" y="28" font-size="11" font-weight="bold" fill="#8a8f98">2026</text>
+  <text x="20" y="52" font-size="15" font-weight="bold" fill="#1f2430">11/29 〜 12/5</text>
+  <circle cx="216" cy="31" r="14" fill="#ffffff" stroke="#e3e4e8"/>
+  <text x="216" y="36" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">‹</text>
+  <rect x="236" y="20" width="52" height="22" rx="11" fill="#ffffff" stroke="#e3e4e8"/>
+  <text x="262" y="35" font-size="11" font-weight="bold" fill="#1f2430" text-anchor="middle">今週</text>
+  <circle cx="308" cy="31" r="14" fill="#ffffff" stroke="#e3e4e8"/>
+  <text x="308" y="36" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">›</text>
+  <rect x="330" y="20" width="50" height="22" rx="11" fill="#ffffff" stroke="#e3e4e8"/>
+  <rect x="330" y="20" width="25" height="22" rx="11" fill="#5da383"/>
+  <text x="342" y="35" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">週</text>
+  <text x="367" y="35" font-size="11" font-weight="bold" fill="#8a8f98" text-anchor="middle">月</text>
+  <!-- calendar frame (compact) -->
+  <rect x="20" y="74" width="360" height="132" rx="14" fill="#ffffff" stroke="#e3e4e8"/>
+  <g font-size="11" text-anchor="middle">
+    <text x="46" y="98" fill="#2e7d5b">日</text><text x="97" y="98" fill="#8a8f98">月</text><text x="149" y="98" fill="#8a8f98">火</text>
+    <text x="200" y="98" fill="#8a8f98">水</text><text x="251" y="98" fill="#8a8f98">木</text><text x="303" y="98" fill="#8a8f98">金</text><text x="354" y="98" fill="#5b8def">土</text>
+  </g>
+  <rect x="331" y="105" width="46" height="59" rx="10" fill="#a9cbb8"/>
+  <g font-size="14" font-weight="bold" text-anchor="middle">
+    <text x="46" y="124" fill="#1f2430">29</text>
+    <text x="97" y="124" fill="#1f2430">30</text>
+    <text x="149" y="124" fill="#1f2430">1</text>
+    <text x="200" y="124" fill="#1f2430">2</text>
+    <text x="251" y="124" fill="#1f2430">3</text>
+    <text x="303" y="124" fill="#1f2430">4</text>
+    <text x="354" y="124" fill="#1f2430">5</text>
+  </g>
+  <g>
+    <circle cx="39" cy="140" r="3" fill="#c9ccd1"/><circle cx="53" cy="140" r="3" fill="#c9ccd1"/>
+    <circle cx="90" cy="140" r="3" fill="#c9ccd1"/><circle cx="104" cy="140" r="3" fill="#c9ccd1"/>
+    <circle cx="142" cy="140" r="3" fill="#c9ccd1"/><circle cx="156" cy="140" r="3" fill="#c9ccd1"/>
+    <circle cx="193" cy="140" r="3" fill="#c9ccd1"/><circle cx="207" cy="140" r="3" fill="#c9ccd1"/>
+    <circle cx="244" cy="140" r="3" fill="#f59e6c"/><circle cx="258" cy="140" r="3" fill="#f59e6c"/>
+    <circle cx="296" cy="140" r="3" fill="#f59e6c"/><circle cx="310" cy="140" r="3" fill="#f59e6c"/>
+    <circle cx="347" cy="140" r="3" fill="#f59e6c"/><circle cx="361" cy="140" r="3" fill="#a3d426"/>
+  </g>
+  <line x1="32" y1="168" x2="368" y2="168" stroke="#e3e4e8"/>
+  <text x="34" y="188" font-size="10" fill="#8a8f98">体調（左） 気分（右）</text>
+  <circle cx="196" cy="184" r="4" fill="#ef4444"/><text x="204" y="188" font-size="10" fill="#ef4444">悪</text>
+  <circle cx="232" cy="184" r="4" fill="#eab308"/><text x="240" y="188" font-size="10" fill="#eab308">普通</text>
+  <circle cx="280" cy="184" r="4" fill="#22c55e"/><text x="288" y="188" font-size="10" fill="#22c55e">良</text>
+  <!-- graph bar (closed) -->
+  <rect x="20" y="218" width="360" height="40" rx="12" fill="#ffffff" stroke="#e3e4e8"/>
+  <circle cx="40" cy="238" r="4.5" fill="#7fbfa3"/><text x="50" y="243" font-size="12" fill="#1f2430">体調</text>
+  <circle cx="92" cy="238" r="4.5" fill="#e08a6d"/><text x="102" y="243" font-size="12" fill="#1f2430">気分</text>
+  <text x="132" y="243" font-size="12" fill="#8a8f98">のグラフ</text>
+  <text x="364" y="244" font-size="13" font-weight="bold" fill="#8a8f98" text-anchor="middle">∨</text>
+  <line x1="20" y1="274" x2="380" y2="274" stroke="#e3e4e8"/>
+  <!-- day detail -->
+  <text x="20" y="312" font-size="20" font-weight="bold" fill="#1f2430">12/5（土）</text>
+  <circle cx="318" cy="303" r="14" fill="#ffffff" stroke="#e3e4e8"/>
+  <text x="318" y="308" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">‹</text>
+  <circle cx="366" cy="303" r="14" fill="#ffffff" stroke="#e3e4e8"/>
+  <text x="366" y="308" font-size="13" font-weight="bold" fill="#1f2430" text-anchor="middle">›</text>
+  <text x="20" y="340" font-size="12" fill="#8a8f98">体調</text>
+  <g>
+    <rect x="56" y="330" width="52" height="12" rx="6" fill="#f59e6c"/><rect x="114" y="330" width="52" height="12" rx="6" fill="#f59e6c"/>
+    <rect x="172" y="330" width="52" height="12" rx="6" fill="#e8e9ec"/><rect x="230" y="330" width="52" height="12" rx="6" fill="#e8e9ec"/>
+    <rect x="288" y="330" width="52" height="12" rx="6" fill="#e8e9ec"/>
+  </g>
+  <text x="348" y="341" font-size="12" fill="#1f2430">2 / 5</text>
+  <text x="20" y="366" font-size="12" fill="#8a8f98">気分</text>
+  <g>
+    <rect x="56" y="356" width="52" height="12" rx="6" fill="#a3d426"/><rect x="114" y="356" width="52" height="12" rx="6" fill="#a3d426"/>
+    <rect x="172" y="356" width="52" height="12" rx="6" fill="#a3d426"/><rect x="230" y="356" width="52" height="12" rx="6" fill="#a3d426"/>
+    <rect x="288" y="356" width="52" height="12" rx="6" fill="#e8e9ec"/>
+  </g>
+  <text x="348" y="367" font-size="12" fill="#1f2430">4 / 5</text>
+  <!-- filter chips -->
+  <g font-size="10" font-weight="bold">
+    <rect x="20" y="382" width="58" height="26" rx="13" fill="#5da383"/>
+    <text x="49" y="399" fill="#ffffff" text-anchor="middle">すべて</text>
+    <rect x="84" y="382" width="62" height="26" rx="13" fill="#ffffff" stroke="#e3e4e8"/>
+    <text x="115" y="399" fill="#8a8f98" text-anchor="middle">📔 日記</text>
+    <rect x="152" y="382" width="104" height="26" rx="13" fill="#ffffff" stroke="#e3e4e8"/>
+    <text x="204" y="399" fill="#8a8f98" text-anchor="middle">💬 チェックイン</text>
+    <rect x="262" y="382" width="62" height="26" rx="13" fill="#ffffff" stroke="#e3e4e8"/>
+    <text x="293" y="399" fill="#8a8f98" text-anchor="middle">📝 メモ</text>
+  </g>
+  <!-- records: label bar + text -->
+  <g>
+    <rect x="20" y="424" width="34" height="56" rx="8" fill="#8a5a44"/>
+    <text x="37" y="444" font-size="13" text-anchor="middle">📔</text>
+    <text x="66" y="441" font-size="11" fill="#1f2430">昼間はよく寝て過ごした。夜はジムへ行き、</text>
+    <text x="66" y="460" font-size="11" fill="#1f2430">ウォーキングをしてきた。</text>
+    <rect x="20" y="492" width="34" height="56" rx="8" fill="#4c7263"/>
+    <text x="37" y="512" font-size="13" text-anchor="middle">💬</text>
+    <text x="66" y="506" font-size="9" fill="#8a8f98">11:20</text>
+    <text x="66" y="524" font-size="11" fill="#1f2430">よく眠れた。午前中は買い物に出かけた。</text>
+    <rect x="20" y="560" width="34" height="56" rx="8" fill="#5d6a7a"/>
+    <text x="37" y="580" font-size="13" text-anchor="middle">📝</text>
+    <text x="66" y="574" font-size="9" fill="#8a8f98">23:13</text>
+    <text x="66" y="592" font-size="11" fill="#1f2430">サンプルの記録です。</text>
+  </g>
+  <!-- footer -->
+  <line x1="20" y1="636" x2="380" y2="636" stroke="#e3e4e8"/>
+  <text x="20" y="658" font-size="10" fill="#8a8f98">最終取り込み 12/6 9:00</text>
+  <rect x="284" y="642" width="96" height="24" rx="12" fill="#2e7d5b"/>
+  <text x="332" y="658" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="middle">記録を更新</text>
+</svg>
