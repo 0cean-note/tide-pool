@@ -44,6 +44,21 @@ The day detail and the period list share the same record layout.
 - The filter chips carry the same symbols plus text ("📔 Diary" / "💬 Check-in" / "📝 Memo"; "All" stays text only), so the symbols can be matched against them. No legend for the symbols is placed in the space itself. The bar keeps the kind name as its aria-label for screen readers. The chips are kept small (text-xs, about px-2.5 horizontal padding, about gap-1.5 between chips) so that all four always fit on a single line, even at phone width, and never wrap.
 - Times are shown only on Check-in and Memo records, and only when the record carries a time: a small, quiet label above the text, in HH:MM as stored. Records without a time stay without one; times are never guessed.
 - Diary records never show a time, even if one is stored, because a diary entry summarizes a part of the day (morning / afternoon / night) and a single point in time would mislead.
+- A record's category (such as Health, Daily life, Meals, Sleep, or Mood) is not shown on individual records, and never next to the time. Categories are kept only behind the scenes, and their only use is the one defined under "How categories are used" below.
+
+## How categories are used
+
+- A category is assigned at import time from the record's text, and shows what that record is mainly about (such as Health, Daily life, Meals, Sleep, or Mood). It is a separate axis from the record kind (Diary / Check-in / Memo) and from the 5-step health and mood ratings.
+- Categories are never shown as a label on an individual record, and are not shown anywhere in the space. Category counts are not shown in the period list either: knowing the counts alone is hard for the owner to act on, so they are not displayed.
+- Their only use is when the assistant gives the weekly review (the Sunday-night summary) and describes a trend, combining a category skew with the records as a whole and with the health and mood ratings. A category is only a rough guide, so never judge how good or bad health or mood was from counts alone.
+
+## Record ordering
+
+- In both the day detail and the period list, records are not grouped by kind. Diary, Check-in and Memo records are mixed together and ordered chronologically within each day. When the list is filtered by kind, the chronological order is kept within the filtered records.
+- The direction matches the period list, where newer days come first: within a day, newer records come first (later times are shown higher).
+- A record with a time (a time label in HH:MM form) is ordered by that time.
+- A record with no time but a part-of-day label (such as a Diary entry) is placed at a natural position using a representative time for that part of the day: Morning = 9:00, Morning to midday = 10:30, Afternoon = 15:00, Night = 21:00, Night to early morning = 23:30.
+- A record with neither a time nor a part-of-day label goes after that day's timed and part-of-day records. Records that share the same ordering key keep their original relative order.
 
 ## Record kinds and how to classify them
 
