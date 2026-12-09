@@ -68,6 +68,7 @@ The day detail and the period list share the same record layout.
 - **Diary**: a summary written afterward for a part of the day (morning / afternoon / night), covering the day's events and state. Check-ins and memos may be used as material for a diary entry, but the diary does not replace them.
 - When classification is unclear, use this test: does the content have value as the state of a specific moment? If it does, keep it as a memo as well as in the diary, and do not route it to the diary merely because it is a short fragment. Content that explains a flow of events, or combines several events, belongs in the diary. A memo must be a separately captured snapshot, not merely a shortened version of the diary text.
 - A memo is not required every day. When nothing fits the conditions, no memo is made.
+- On days when ordinary conversation continues late into the night, leave one memo at the end of the conversation that briefly captures that night's activity. It becomes material for the next morning's diary entry when describing how the night went.
 - To be imported as a memo, the source log must list it separately from check-in answers, under conversation records, as one bullet per memo, with the date and HH:MM kept in the item heading rather than in the text. Content that appears only inside diary prose is not treated as a memo. When the time is unknown, do not guess one; use the content as diary material instead, in principle.
 
 ## Date format rules
