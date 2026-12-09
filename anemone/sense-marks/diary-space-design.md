@@ -1,6 +1,7 @@
 # Health & Mood Diary Space — Design Spec
 
 A design specification for a space that lets the owner review daily health check-in records and diary entries, one day at a time. Designed for personal use, visible only to the person recording. This spec assumes the space is used in Muse, where the check-in prompts and the record import are handled by the assistant the owner talks with in chat. Shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), and the calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md), which are read together with this spec.
+Retrieve and read all referenced documents in full before starting implementation.
 
 Note on language: this spec is written in English, but all on-screen text (labels, buttons, headings) must be in the user's own language, not in English.
 

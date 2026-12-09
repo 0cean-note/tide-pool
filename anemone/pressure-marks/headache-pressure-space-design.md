@@ -3,6 +3,7 @@
 A design specification for a space that lets the owner review headache records alongside the flow of barometric pressure and weather.
 This spec is written for public sharing and contains no information that identifies an individual.
 This space assumes it is used in Muse, and its shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), while its calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md) and the common definition for calendar spaces (calendar-space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md), which are read together with this spec.
+Retrieve and read all referenced documents in full before starting implementation.
 Note on language: this spec is written in English, but all on-screen text (labels, buttons, headings) must be in the user's own language, not in English.
 
 ## 1. Purpose
