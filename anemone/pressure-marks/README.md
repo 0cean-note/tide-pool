@@ -27,6 +27,7 @@
   - スペース共通設計書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md
   - カレンダー系スペース共通定義書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md
   - カレンダーのフォーマット定義 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md
+  - 画面部品定義書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/screen-components-design.md
 
 ## Afterword
 

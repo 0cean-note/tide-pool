@@ -28,6 +28,11 @@ AIとの日々の会話から、体調と気分の記録を集めて、日記と
 ## How-to-use
 
 - **diary-space-design.md** — 体調・気分日記スペースの設計仕様書。これをAIに渡す。
+- この仕様書は、次の文書とセットで読むものとする。参照先まで含めて全部を前提として扱うこと。
+  - スペース共通設計書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md
+  - カレンダー系スペース共通定義書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md
+  - カレンダーのフォーマット定義 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md
+  - 画面部品定義書 — https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/screen-components-design.md
 
 ## Afterword
 

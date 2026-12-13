@@ -2,7 +2,7 @@
 
 A design specification for a space that lets the owner review headache records alongside the flow of barometric pressure and weather.
 This spec is written for public sharing and contains no information that identifies an individual.
-This space assumes it is used in Muse, and its shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), while its calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md) and the common definition for calendar spaces (calendar-space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md), which are read together with this spec.
+This space assumes it is used in Muse, and its shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), while its calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md) and the common definition for calendar spaces (calendar-space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md), and its screen components follow the screen components definition (screen-components-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/screen-components-design.md), which are read together with this spec.
 Retrieve and read all referenced documents in full before starting implementation.
 Note on language: this spec is written in English, but all on-screen text (labels, buttons, headings) must be in the user's own language, not in English.
 
@@ -21,12 +21,15 @@ Note on language: this spec is written in English, but all on-screen text (label
 - The slots are 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, and 21:00.
 - Stored fields are the date, the slot hour, the pressure, the temperature, the weather description, and the weather code.
 - Pressure points accumulate under the date-and-slot key and are never deleted by a refresh.
+- Each point carries a kind, forecast or observation, and the two kinds are kept distinct. A forecast value is never treated as an observed value.
 - Forecast slots are stored in the same shape, and a later refresh replaces their values when the forecast changes.
+- Pressure points are kept separately for each target location, so data from different locations never mixes when the location setting changes.
 
 ### Headache records
 
 - One record corresponds to one headache occurrence.
 - Stored fields are the date and time it occurred, the severity, whether medicine was taken, and a memo.
+- When the time it occurred is unknown, the record can be registered with the date only. Such a record is not tied to the pressure data of a specific time slot and is treated as a record of that day.
 - Severity is a five-step scale from 1 to 5, and it may stay unset when the owner has not decided it.
 - Medicine is one of yes, no, or unknown, and it may also stay unset.
 - The memo is optional and may be empty.
@@ -51,19 +54,15 @@ Note on language: this spec is written in English, but all on-screen text (label
 - The center of the page is the flow list, which shows the eight three-hour slots of one selected day.
 - There is no chart, and the flow list alone must make the pressure movement readable.
 - Days are switched with a week calendar strip, and the calendar format follows the separate calendar format definition for shared spaces.
-- The update row at the very bottom follows the shared rule in the common definition for calendar spaces.
+- The update row at the very bottom follows the shared rule in the space common design document.
 
 ### Week calendar strip
 
-- The header places the year line and the week range line on the left, and the previous, this week, and next controls on the right. The previous and next controls are round buttons, and the this week control is a pill-shaped button.
-- The week range uses slash separators and shows no weekday names.
+- The format of the header and of the day marks follows the calendar format definition.
 - The strip shows seven days starting on Sunday, and each cell has three tiers, which are the date, one weather mark, and a headache mark.
 - The weather mark is the weather of the slot nearest midday for that day.
 - The headache mark is a small dot shown only on days that have a headache record, and the legend sits inside the strip's frame and reads simply headache.
-- Today is filled with the accent color, and a selected day other than today is shown with an accent-color ring.
-- Days without pressure data are rendered as disabled and cannot be selected.
-- Swiping the strip left or right moves by week and keeps the selected weekday.
-- Swiping the list side left or right moves by day.
+- Days without pressure data can still be selected, and headache records for that day can be registered and viewed. The flow list shows no pressure rows for such a day, only the headache records.
 
 ### Flow list
 
@@ -81,6 +80,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 
 - The pressure value itself is never shown anywhere on screen, and the trend is carried by arrows and alert levels, not by words.
 - The arrow has five stages. A steep fall is a double downward arrow, a fall is a down-right arrow, flat is a rightward arrow, a rise is an up-right arrow, and a steep rise is a double upward arrow.
+- The stage of the arrow is judged by the three-hour pressure change. The boundaries are linked to the alert thresholds: a drop of at least the danger width is a steep fall, a drop or a rise of at least the warning width is a fall or a rise respectively, a rise of at least the rise-caution width is a steep rise, and anything in between is flat.
 - The arrow colors are coral for downward, blue for upward, and gray for flat.
 - The alert level is a guide derived from the three-hour pressure change, and it has three stages, which are danger, warning, and rise caution.
 - Slots that match no alert level keep the badge column empty at the same width.
@@ -126,9 +126,9 @@ Note on language: this spec is written in English, but all on-screen text (label
 - The alert thresholds can be adjusted by the user to their own headache pattern.
 - The initial thresholds are placed as a general guide for a three-hour change.
 - One example of initial values is a drop of 4 or more for danger, a drop of 2 or more for warning, and a rise of 3 or more for rise caution.
-- A mechanism reviews the thresholds once a week, on Sunday night, comparing them against the tendency of headache occurrences and adjusting them a little at a time.
+- The thresholds are reviewed once a week, on Sunday night, against the tendency of headache occurrences, and the AI proposes changes. A change is applied only after the user's approval.
 - A working guide for starting the reviews is at least seven days of pressure data and at least two headache records.
-- When a review changes the thresholds, the new values and the reason are reported to the user.
+- A proposal presents the values to change and the grounds for them.
 
 ## 8. Notes and limits
 
