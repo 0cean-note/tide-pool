@@ -124,7 +124,7 @@ Retrieve and read all referenced documents in full before starting implementatio
 - The alert thresholds can be adjusted by the user to their own headache pattern.
 - The initial thresholds are placed as a general guide for a three-hour change.
 - One example of initial values is a drop of 4 or more for danger, a drop of 2 or more for warning, and a rise of 3 or more for rise caution.
-- The thresholds are reviewed once a week, on Sunday night, against the tendency of headache occurrences, and the AI proposes changes. A change is applied only after the user's approval.
+- The thresholds are reviewed once a week, on Sunday night, against the tendency of headache occurrences, and the assistant proposes changes. A change is applied only after the user's approval.
 - A working guide for starting the reviews is at least seven days of pressure data and at least two headache records.
 - A proposal presents the values to change and the grounds for them.
 

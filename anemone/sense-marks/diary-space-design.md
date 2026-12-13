@@ -76,7 +76,7 @@ The day detail and the period list share the same record layout.
 ## Rating rules (health / mood)
 
 - Health and mood are rated separately on a 5-step scale. Colors run red (bad) → orange → yellow (normal) → yellow-green → green (good).
-- Ratings are assigned at import time by the AI, judging from the user's own tendencies and the text of that day's records. Items with no information to base a rating on are left as "no rating" rather than guessed.
+- Ratings are assigned at import time by the assistant, judging from the user's own tendencies and the text of that day's records. Items with no information to base a rating on are left as "no rating" rather than guessed.
 - A mood rating is given only on days when the owner actually talked about their mood. The check-in side should draw out mood naturally in the flow of casual conversation.
 - When a record is edited or deleted, that day's health and mood ratings are reviewed, and an item whose grounds are gone returns to "no rating".
 - Venting and feelings from conversation are also diary material. Sensitive content is kept separate: in writing it is blurred into harmless phrasing (no specific events, no people, no verbatim quotes). The content itself is used only as material for the mood rating.
