@@ -13,7 +13,7 @@ Retrieve and read all referenced documents in full before starting implementatio
 ## 2. Data
 
 - One expense record consists of a date, an amount, a category, a memo, a source, and a flag for whether it is included in the aggregation. A record that is not included is identified by that flag.
-- Amounts are unified into the currency the user has set.
+- Amounts are never converted automatically. Only amounts settled in the currency the user has set are aggregated.
 - A category is a classification the user decides in settings (such as Food, Eating out, Shopping, Beauty, Hobbies, Medical). One category is attached to each record.
 - The memo is optional and holds a short note, such as what was bought or the store name.
 - The source shows where the record came from (a report in chat, a card statement notification email, or manual entry).
@@ -26,7 +26,7 @@ Retrieve and read all referenced documents in full before starting implementatio
   - Automatic aggregation of card statement notification emails: the assistant periodically aggregates card usage notifications that arrive in the email service the user selected, and records them. Which card and which notification format applies depends on the user's environment, so the target is specified in settings.
   - Manual entry: the user records directly from the add form on screen.
 - When the same expense arrives from more than one source, it is merged into one record, judged by date, amount, and content, together with the identifying information of the source. Separate payments are not merged, even when the date, the amount, and the store are the same.
-- When a refund or a cancelled payment arrives, the corresponding original expense is corrected or cancelled.
+- A refund or a cancelled payment is applied only when the corresponding original expense can be uniquely identified, and only once. When it cannot be identified, the original expense is left unchanged.
 - For items whose store name or content cannot be read from a notification email, record only what could be read; missing information is not invented.
 - When retrieval fails, the failure is treated as a failure and retried at the next update; it is not judged as "there was no expense".
 
@@ -51,6 +51,7 @@ Retrieve and read all referenced documents in full before starting implementatio
 - For sources that use automatic aggregation, the update interval is decided by the user in settings.
 - Import is replace-based: retrieving the same record again does not count it twice.
 - An updating state is shown until the update finishes, and the last updated time is then replaced with the new one.
+- When a fetch fails, the existing data and the last successful update time are kept, and the last updated time advances only when an update completes normally.
 
 ## 7. Per-user settings
 

@@ -20,7 +20,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 - One record corresponds to one pair of a date and a three-hour slot.
 - The slots are 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, and 21:00.
 - Stored fields are the date, the slot hour, the pressure, the temperature, the weather description, and the weather code.
-- Pressure points accumulate under the date-and-slot key and are never deleted by a refresh.
+- Pressure points accumulate under a key of the date, the slot, the target location, and the forecast-or-observation kind, and are never deleted by a refresh. A value from a different location or a different kind is never overwritten.
 - Each point carries a kind, forecast or observation, and the two kinds are kept distinct. A forecast value is never treated as an observed value.
 - Forecast slots are stored in the same shape, and a later refresh replaces their values when the forecast changes.
 - Pressure points are kept separately for each target location, so data from different locations never mixes when the location setting changes.
@@ -80,7 +80,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 
 - The pressure value itself is never shown anywhere on screen, and the trend is carried by arrows and alert levels, not by words.
 - The arrow has five stages. A steep fall is a double downward arrow, a fall is a down-right arrow, flat is a rightward arrow, a rise is an up-right arrow, and a steep rise is a double upward arrow.
-- The stage of the arrow is judged by the three-hour pressure change. The boundaries are linked to the alert thresholds: a drop of at least the danger width is a steep fall, a drop or a rise of at least the warning width is a fall or a rise respectively, a rise of at least the rise-caution width is a steep rise, and anything in between is flat.
+- The stage of the arrow is judged by the three-hour pressure change. The boundaries are linked to the alert thresholds: a drop of at least the danger width is a steep fall, a drop or a rise of at least the warning width is a fall or a rise respectively, a rise of at least the rise-caution width is a steep rise, and anything in between is flat. When conditions overlap, a steep fall and a steep rise take priority.
 - The arrow colors are coral for downward, blue for upward, and gray for flat.
 - The alert level is a guide derived from the three-hour pressure change, and it has three stages, which are danger, warning, and rise caution.
 - Slots that match no alert level keep the badge column empty at the same width.
@@ -104,7 +104,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 - Adding, editing, and deleting from the page are supporting paths, for filling in and correcting records.
 - Even without the chat path, the space still works with page entry alone.
 - Only the date and time are required when a record is added, and severity, medicine, and memo may be decided later.
-- The initial date and time for an addition is the selected day, using the current time when the selected day is today and midday of that day otherwise.
+- The initial date and time shown for an addition is the selected day, using the current time when the selected day is today and midday of that day otherwise. When the time is unknown, the record is saved with the date only, and the initially shown time is not saved as the time it occurred.
 - The add and edit popup is a floating rounded panel, placed so that it is not covered by the update row at the bottom.
 - In the page's add and edit form, medicine is entered with a single on/off switch labelled took medicine, where on saves yes and off saves unset.
 - When a stored record has no or unknown as its medicine value, the edit form shows the switch off, and saving without touching the switch keeps the original value unchanged.
