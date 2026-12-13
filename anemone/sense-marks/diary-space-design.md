@@ -1,20 +1,15 @@
 # Health & Mood Diary Space — Design Spec
 
-A design specification for a space that lets the owner review daily health check-in records and diary entries, one day at a time. Designed for personal use, visible only to the person recording. This spec assumes the space is used in Muse, where the check-in prompts and the record import are handled by the assistant the owner talks with in chat. Shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), and the calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md), which are read together with this spec.
+A design specification for a space that lets the owner review daily health check-in records and diary entries, one day at a time. Designed for personal use, visible only to the person recording. This spec assumes the space is used in Muse, where the check-in prompts and the record import are handled by the assistant the owner talks with in chat. Shared rules follow the space common design document (space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/space-common-design.md), the calendar format follows the calendar format definition (calendar-format-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-format-design.md) and the common definition for calendar spaces (calendar-space-common-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/calendar/calendar-space-common-design.md), and screen components follow the screen components definition (screen-components-design.md, https://github.com/0cean-note/0cean-note/blob/main/ebb-and-flow/screen-components-design.md), which are read together with this spec.
 Retrieve and read all referenced documents in full before starting implementation.
-
-Note on language: this spec is written in English, but all on-screen text (labels, buttons, headings) must be in the user's own language, not in English.
 
 ## Screen layout (top to bottom)
 
 1. **Calendar header**
-   - The heading has two lines: line 1 is the year (11px, bold); line 2 is the period (15px, bold, slash-separated, no weekday).
-   - To the right of the heading, place the previous / today / next buttons and a week/month toggle in a single row. Toggle order: "Week", then "Month".
-   - The previous/next buttons are fixed 28px round buttons with a 12px chevron. The "Today" button and the toggle buttons are pill-shaped with wider horizontal padding (px-2.5), text-xs, bold.
+   - The format follows the calendar format definition.
 2. **Calendar**
    - Week view and month view can be switched. The initial view is week view.
-   - Swiping left/right also moves by week or by month, following the current view unit.
-   - Cells stay compact. Each day shows one colored dot for health (left) and one for mood (right).
+   - Each day shows one colored dot for health (left) and one for mood (right).
    - The legend sits inside the calendar frame (below the grid, inside the border): "Health (left) / Mood (right)" plus Bad (red), Normal (yellow), Good (green). Legend text colors match the dot colors.
    - The screen is for the owner only, so no supplementary explanations of the spec are shown. No usage hints (e.g. about swiping) are displayed either.
 3. **Graph**
@@ -25,14 +20,16 @@ Note on language: this spec is written in English, but all on-screen text (label
    - No divider line between the calendar and the graph; spacing stays compact.
 4. **Selected day detail**
    - Shows only that day's state: health and mood rating bars, and the day's records (filterable: All / Diary / Check-in / Memo).
-   - The day can be moved by swiping left/right or with previous-day / next-day buttons; the calendar selection and the graph follow along.
-   - While a day is selected, the period list below is hidden and only this detail is shown.
+   - The day can be moved with previous-day / next-day buttons; the calendar selection and the graph follow along.
 5. **Period record list**
-   - Lists the records that fall within the displayed week/month, grouped by day. The heading follows the view unit ("This week's records" / "This month's records") and shows the count.
-   - Switching week/month clears the day selection and shows this list.
+   - Lists the records that fall within the displayed week/month, grouped by day.
 6. **Update row at the very bottom**
-   - A single row: last-import time at the left edge, an update button at the right edge.
-   - Import notes are not displayed. The update button shows only a rotating-arrow icon, and the icon rotates while pressed. Its accessible name is "Update records".
+   - The shape follows the update row in the space common design document. The time at the left edge is the last-import time.
+   - The update button's accessible name is "Update records".
+
+## Adding, editing, and deleting records on screen
+
+- Records can also be added, edited, and deleted from the screen. How forms and confirmations are shown follows the screen components definition.
 
 ## How one record is shown
 
@@ -57,7 +54,7 @@ The day detail and the period list share the same record layout.
 
 - In both the day detail and the period list, records are not grouped by kind. Diary, Check-in and Memo records are mixed together and ordered chronologically within each day. When the list is filtered by kind, the chronological order is kept within the filtered records.
 - The direction matches the period list, where newer days come first: within a day, newer records come first (later times are shown higher).
-- A record with a time (a time label in HH:MM form) is ordered by that time.
+- A record with a time (a time label in HH:MM form) is ordered by that time. Even when a late-night record is attributed to the previous day, the ordering follows the actual date and time, and the attribution does not change the chronological order.
 - A record with no time but a part-of-day label (such as a Diary entry) is placed at a natural position using a representative time for that part of the day: Morning = 9:00, Morning to midday = 10:30, Afternoon = 15:00, Night = 21:00, Night to early morning = 23:30.
 - A record with neither a time nor a part-of-day label goes after that day's timed and part-of-day records. Records that share the same ordering key keep their original relative order.
 
@@ -73,15 +70,15 @@ The day detail and the period list share the same record layout.
 
 ## Date format rules
 
-- Dates are unified to slash format (e.g. 12/5).
-- Where a date stands alone, such as the day-detail heading, the weekday is also shown (e.g. 12/5 (Sat)).
+- Date notation follows the calendar format definition.
 - Date mentions inside record text are also normalized to slash format at display time.
 
 ## Rating rules (health / mood)
 
 - Health and mood are rated separately on a 5-step scale. Colors run red (bad) → orange → yellow (normal) → yellow-green → green (good).
-- Ratings are assigned at import time, based only on the text of that day's records. Items without evidence are left as "no rating" rather than guessed.
+- Ratings are assigned at import time by the assistant, judging from the user's own tendencies and the text of that day's records. Items with no information to base a rating on are left as "no rating" rather than guessed.
 - A mood rating is given only on days when the owner actually talked about their mood. The check-in side should draw out mood naturally in the flow of casual conversation.
+- When a record is edited or deleted, that day's health and mood ratings are reviewed, and an item whose grounds are gone returns to "no rating".
 - Venting and feelings from conversation are also diary material. Sensitive content is kept separate: in writing it is blurred into harmless phrasing (no specific events, no people, no verbatim quotes). The content itself is used only as material for the mood rating.
 
 ## Record and import rules
@@ -92,10 +89,12 @@ The day detail and the period list share the same record layout.
   - Notes about the recording work itself (e.g. "appended to the file")
   - Date/time expressions (dates live in the day headings; times are not written into the text at all)
 - Times are kept as metadata separate from the text (a time label on the record), not as a note inside the text. Keeping times out of the text and keeping them as metadata are different things: do not drop times entirely when tidying records (they were once dropped that way, and could no longer be displayed).
+- A memo without a time is kept as a memo, and no time is filled in for it on a re-import either.
 - A Check-in or Memo time can only be imported when the source log carries it in HH:MM form. A record whose source has only a part-of-day label (morning / afternoon / night) gets no time label and displays no time. Re-importing later does not restore a time that the source never had. To show a time, the source log must carry HH:MM from the start.
 - Health data (sleep, steps, etc.) is used only behind the scenes, as material for analysis and check-in phrasing. It never appears in the display or in record documents (it can be checked elsewhere). Connecting it is optional: without it the diary works the same — only the behind-the-scenes material is absent.
-- Import is replace-based: re-importing the same record replaces the stored text with the new content.
-- Duplicates are detected by body text and merged into one. The same answer in slightly different wording is also merged, preferring the version with a time. If the body text itself is identical or nearly identical, treat it as a duplicate even across different kinds. A summary and a snapshot of the same content are different, however: a memo is not dropped merely because a diary entry contains a summary of the same content. A timestamped memo that captures a particular moment stays as an independent record and is never dropped automatically. Drop only a memo that duplicates another memo about the same moment and content, a memo whose text is identical or nearly identical to another record, or a bare fragment that has neither a time nor independent content.
+- On a re-import, the original record is identified, and replacement applies only to records the user has not corrected by hand. A record corrected by hand is not overwritten, and a deleted record is not brought back.
+- Duplicates are detected by considering not only the body text but also the date of occurrence, the time, the record kind, and the context of the record, and only records that can be confirmed to be about the same event are merged into one. The same answer in slightly different wording is also merged, preferring the version with a time. Even when the body text is identical or similar, a record of a different event is kept. A summary and a snapshot of the same content are different, however: a memo is not dropped merely because a diary entry contains a summary of the same content. A timestamped memo that captures a particular moment stays as an independent record and is never dropped automatically. Keeping an independent record takes priority over removing duplicates. Drop only a memo that duplicates another memo about the same moment and the same event, or a bare fragment that has neither a time nor independent content.
+- The date a late-night record belongs to is decided according to the user's rhythm of life. The recorded date and time and the date the record belongs to in the diary are kept as separate values, and the original date and time information is not lost.
 
 ## Check-in rules
 

@@ -12,11 +12,12 @@ Retrieve and read all referenced documents in full before starting implementatio
 
 ## 2. Data
 
-- One expense record consists of a date, an amount, a category, a memo, and a source.
+- One expense record consists of a date, an amount, a category, a memo, a source, and a flag for whether it is included in the aggregation. A record that is not included is identified by that flag.
+- Amounts are never converted automatically. Only amounts settled in the currency the user has set are aggregated.
 - A category is a classification the user decides in settings (such as Food, Eating out, Shopping, Beauty, Hobbies, Medical). One category is attached to each record.
 - The memo is optional and holds a short note, such as what was bought or the store name.
 - The source shows where the record came from (a report in chat, a card statement notification email, or manual entry).
-- Aggregation is done per period. The start day of a period is decided by the user in settings.
+- Aggregation is done per period. The start day of a period is decided by the user in settings. In a month where the specified start day does not exist, the last day of that month is the start day.
 
 ## 3. Data sources
 
@@ -24,7 +25,8 @@ Retrieve and read all referenced documents in full before starting implementatio
   - Report in chat: the assistant records expenses the user reports in chat, at the time they are reported.
   - Automatic aggregation of card statement notification emails: the assistant periodically aggregates card usage notifications that arrive in the email service the user selected, and records them. Which card and which notification format applies depends on the user's environment, so the target is specified in settings.
   - Manual entry: the user records directly from the add form on screen.
-- When the same expense arrives from more than one source, it is merged into one record, judged by date, amount, and content.
+- When the same expense arrives from more than one source, it is merged into one record, judged by date, amount, and content, together with the identifying information of the source. Separate payments are not merged, even when the date, the amount, and the store are the same.
+- A refund or a cancelled payment is applied only when the corresponding original expense can be uniquely identified, and only once. When it cannot be identified, the original expense is left unchanged.
 - For items whose store name or content cannot be read from a notification email, record only what could be read; missing information is not invented.
 - When retrieval fails, the failure is treated as a failure and retried at the next update; it is not judged as "there was no expense".
 
@@ -36,19 +38,20 @@ Retrieve and read all referenced documents in full before starting implementatio
 - Category totals are listed in descending order of amount. Each row shows the category name and count, the amount and its percentage of the whole, and a bar whose length follows the amount. Bar colors are unified to the accent color (following "Color scheme" in the screen components definition).
 - The comparison with the previous period is shown under the total, in a short form such as "Previous period ±¥○○", only when data for the previous period exists.
 - The record list sits below the aggregation and can be filtered by category. The selected period's records are grouped into day cards, newer days first, and each card shows that day's total and count. Each record carries a category chip, the amount, the memo, and edit and delete buttons.
-- A bar is fixed at the bottom of the screen, holding an add button.
+- A bar is fixed at the bottom of the screen, holding an add button. This space does not place the shared update row (a difference from the space common design document).
 
 ## 5. Actions
 
 - The aggregation unit is switched by tabs, and the period by previous/next buttons or by swiping left or right.
 - Records are added from a popup opened by the add button in the bottom bar. Editing uses the same popup, opened from each record's edit button (following "Popups" in the screen components definition).
-- Only for deletion, a confirmation popup is layered on top.
+- Confirmation popups follow the confirmation pattern in the screen components definition.
 
 ## 6. Updates
 
 - For sources that use automatic aggregation, the update interval is decided by the user in settings.
 - Import is replace-based: retrieving the same record again does not count it twice.
-- An updating state is shown until the update finishes, and the last updated time is then replaced with the new one.
+- An updating state is shown until the update finishes.
+- When a fetch fails, the existing data and the last successful update time are kept, and the last updated time advances only when an update completes normally.
 
 ## 7. Per-user settings
 
