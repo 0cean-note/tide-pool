@@ -19,7 +19,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 
 - One record corresponds to one combination of a date, a three-hour slot, a target location, and a forecast-or-observation kind.
 - The slots are 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, and 21:00.
-- Stored fields are the date, the slot hour, the pressure, the temperature, the weather description, and the weather code.
+- Stored fields are the date, the slot hour, the target location, the forecast-or-observation kind, the pressure, the temperature, the weather description, and the weather code.
 - Pressure points accumulate under a key of the date, the slot, the target location, and the forecast-or-observation kind, and are never deleted by a refresh. A value from a different location or a different kind is never overwritten.
 - Each point carries a kind, forecast or observation, and the two kinds are kept distinct. A forecast value is never treated as an observed value.
 - Forecast slots are stored in the same shape, and a later refresh replaces their values when the forecast changes.
