@@ -50,7 +50,7 @@ Retrieve and read all referenced documents in full before starting implementatio
 
 - For sources that use automatic aggregation, the update interval is decided by the user in settings.
 - Import is replace-based: retrieving the same record again does not count it twice.
-- An updating state is shown until the update finishes, and the last updated time is then replaced with the new one.
+- An updating state is shown until the update finishes.
 - When a fetch fails, the existing data and the last successful update time are kept, and the last updated time advances only when an update completes normally.
 
 ## 7. Per-user settings

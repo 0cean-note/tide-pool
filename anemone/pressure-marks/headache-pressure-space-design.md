@@ -17,13 +17,12 @@ Note on language: this spec is written in English, but all on-screen text (label
 
 ### Pressure points
 
-- One record corresponds to one pair of a date and a three-hour slot.
+- One record corresponds to one combination of a date, a three-hour slot, a target location, and a forecast-or-observation kind.
 - The slots are 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00, and 21:00.
 - Stored fields are the date, the slot hour, the pressure, the temperature, the weather description, and the weather code.
 - Pressure points accumulate under a key of the date, the slot, the target location, and the forecast-or-observation kind, and are never deleted by a refresh. A value from a different location or a different kind is never overwritten.
 - Each point carries a kind, forecast or observation, and the two kinds are kept distinct. A forecast value is never treated as an observed value.
 - Forecast slots are stored in the same shape, and a later refresh replaces their values when the forecast changes.
-- Pressure points are kept separately for each target location, so data from different locations never mixes when the location setting changes.
 
 ### Headache records
 
@@ -103,7 +102,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 - Severity is also accepted in words, recorded as 1 for light, 2 for a little painful, 3 for about normal, 4 for heavy, and 5 for very heavy or hard to bear.
 - Adding, editing, and deleting from the page are supporting paths, for filling in and correcting records.
 - Even without the chat path, the space still works with page entry alone.
-- Only the date and time are required when a record is added, and severity, medicine, and memo may be decided later.
+- Only the date is required when a record is added. The time is saved when it is known, and severity, medicine, and memo may be decided later.
 - The initial date and time shown for an addition is the selected day, using the current time when the selected day is today and midday of that day otherwise. When the time is unknown, the record is saved with the date only, and the initially shown time is not saved as the time it occurred.
 - The add and edit popup is a floating rounded panel, placed so that it is not covered by the update row at the bottom.
 - In the page's add and edit form, medicine is entered with a single on/off switch labelled took medicine, where on saves yes and off saves unset.
@@ -115,7 +114,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 
 ## 6. Refresh
 
-- The refresh action fetches wttr.in and upserts pressure points by their date-and-slot key.
+- The refresh action fetches wttr.in and stores pressure points following the identification defined for pressure points.
 - A scheduled refresh runs once a day in the morning, so history accumulates even on days when the page is not opened.
 - A refresh never deletes past pressure points.
 - The current observation and the last fetch time are stored separately as metadata.
