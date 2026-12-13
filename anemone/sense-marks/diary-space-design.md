@@ -31,8 +31,8 @@ Note on language: this spec is written in English, but all on-screen text (label
    - Lists the records that fall within the displayed week/month, grouped by day. The heading follows the view unit ("This week's records" / "This month's records") and shows the count.
    - Switching week/month clears the day selection and shows this list.
 6. **Update row at the very bottom**
-   - A single row: last-import time at the left edge, an "Update records" button at the right edge.
-   - Import notes are not displayed. The update button is a pill filled with the accent color, bold (padding roughly 16px horizontal / 8px vertical), and shows "Updating…" while pressed.
+   - A single row: last-import time at the left edge, an update button at the right edge.
+   - Import notes are not displayed. The update button shows only a rotating-arrow icon, and the icon rotates while pressed. Its accessible name is "Update records".
 
 ## How one record is shown
 

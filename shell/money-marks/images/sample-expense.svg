@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 800" font-family="sans-serif">
+  <rect width="400" height="800" fill="#180a12"/>
+  <text x="20" y="46" font-size="20" font-weight="bold" fill="#f5e8ee">支出管理</text>
+  <!-- frame body -->
+  <path d="M20,150 L380,150 L380,684 Q380,700 364,700 L36,700 Q20,700 20,684 Z" fill="#2e1622"/>
+  <!-- tabs: both tops at y=100; selected tab uses the frame color and merges into the frame -->
+  <path d="M20,150 L20,124 Q20,108 36,108 L200,108 L200,150 Z" fill="#2e1622"/>
+  <path d="M200,150 L200,108 L364,108 Q380,108 380,124 L380,150 Z" fill="#1c0d15"/>
+  <!-- outline: outer silhouette, the divider between the tabs, and the frame top line under the unselected tab only -->
+  <path d="M20,684 L20,124 Q20,108 36,108 L364,108 Q380,108 380,124 L380,684 Q380,700 364,700 L36,700 Q20,700 20,684 Z" fill="none" stroke="#e40883" stroke-width="1.5"/>
+  <path d="M20,150 L20,684 Q20,700 36,700 L364,700 Q380,700 380,684 L380,150" fill="none" stroke="#e40883" stroke-width="1.5"/>
+  <line x1="200" y1="108" x2="200" y2="150" stroke="#e40883" stroke-width="1.5"/>
+  <line x1="200" y1="150" x2="380" y2="150" stroke="#e40883" stroke-width="1.5"/>
+  <text x="110" y="138" font-size="13" font-weight="bold" fill="#f5e8ee" text-anchor="middle">1ヶ月間</text>
+  <text x="290" y="138" font-size="13" fill="#b98a9c" text-anchor="middle">1年間</text>
+  <!-- total -->
+  <text x="200" y="212" font-size="30" font-weight="bold" fill="#f5e8ee" text-anchor="middle">19,250円</text>
+  <text x="316" y="212" font-size="12" fill="#b98a9c">98件</text>
+  <!-- period row -->
+  <circle cx="56" cy="252" r="20" fill="#1c0d15"/>
+  <text x="56" y="259" font-size="18" fill="#f5e8ee" text-anchor="middle">‹</text>
+  <text x="200" y="259" font-size="14" fill="#f5e8ee" text-anchor="middle">11/16〜12/15</text>
+  <circle cx="344" cy="252" r="20" fill="#1c0d15"/>
+  <text x="344" y="259" font-size="18" fill="#f5e8ee" text-anchor="middle">›</text>
+  <!-- category rows -->
+  <g font-size="13">
+    <text x="40" y="308" fill="#f5e8ee">医療費</text>
+    <text x="92" y="308" font-size="11" fill="#b98a9c">5件</text>
+    <text x="330" y="308" fill="#f5e8ee" text-anchor="end">6,200円</text>
+    <text x="360" y="308" font-size="11" fill="#b98a9c" text-anchor="end">32%</text>
+    <rect x="40" y="318" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="318" width="320" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="362" fill="#f5e8ee">美容</text>
+    <text x="80" y="362" font-size="11" fill="#b98a9c">12件</text>
+    <text x="330" y="362" fill="#f5e8ee" text-anchor="end">4,830円</text>
+    <text x="360" y="362" font-size="11" fill="#b98a9c" text-anchor="end">25%</text>
+    <rect x="40" y="372" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="372" width="249" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="416" fill="#f5e8ee">食費</text>
+    <text x="80" y="416" font-size="11" fill="#b98a9c">36件</text>
+    <text x="330" y="416" fill="#f5e8ee" text-anchor="end">2,540円</text>
+    <text x="360" y="416" font-size="11" fill="#b98a9c" text-anchor="end">13%</text>
+    <rect x="40" y="426" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="426" width="131" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="470" fill="#f5e8ee">買い物</text>
+    <text x="92" y="470" font-size="11" fill="#b98a9c">18件</text>
+    <text x="330" y="470" fill="#f5e8ee" text-anchor="end">1,980円</text>
+    <text x="360" y="470" font-size="11" fill="#b98a9c" text-anchor="end">10%</text>
+    <rect x="40" y="480" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="480" width="102" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="524" fill="#f5e8ee">趣味</text>
+    <text x="80" y="524" font-size="11" fill="#b98a9c">9件</text>
+    <text x="330" y="524" fill="#f5e8ee" text-anchor="end">1,260円</text>
+    <text x="360" y="524" font-size="11" fill="#b98a9c" text-anchor="end">7%</text>
+    <rect x="40" y="534" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="534" width="65" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="578" fill="#f5e8ee">外食</text>
+    <text x="80" y="578" font-size="11" fill="#b98a9c">7件</text>
+    <text x="330" y="578" fill="#f5e8ee" text-anchor="end">890円</text>
+    <text x="360" y="578" font-size="11" fill="#b98a9c" text-anchor="end">5%</text>
+    <rect x="40" y="588" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="588" width="46" height="10" rx="5" fill="#e40883"/>
+    <text x="40" y="632" fill="#f5e8ee">その他</text>
+    <text x="92" y="632" font-size="11" fill="#b98a9c">11件</text>
+    <text x="330" y="632" fill="#f5e8ee" text-anchor="end">1,550円</text>
+    <text x="360" y="632" font-size="11" fill="#b98a9c" text-anchor="end">8%</text>
+    <rect x="40" y="642" width="320" height="10" rx="5" fill="#4a2436"/>
+    <rect x="40" y="642" width="80" height="10" rx="5" fill="#e40883"/>
+  </g>
+  <!-- footer -->
+  <rect x="0" y="728" width="400" height="72" fill="#1c0d15"/>
+  <rect x="336" y="744" width="40" height="40" rx="12" fill="#e40883"/>
+  <text x="356" y="773" font-size="22" font-weight="bold" fill="#ffffff" text-anchor="middle">＋</text>
+</svg>

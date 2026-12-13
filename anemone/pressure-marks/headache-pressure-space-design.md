@@ -60,7 +60,7 @@ Note on language: this spec is written in English, but all on-screen text (label
 - The strip shows seven days starting on Sunday, and each cell has three tiers, which are the date, one weather mark, and a headache mark.
 - The weather mark is the weather of the slot nearest midday for that day.
 - The headache mark is a small dot shown only on days that have a headache record, and the legend sits inside the strip's frame and reads simply headache.
-- The selected day is filled with the accent color, and today is shown with a pale warm surface.
+- Today is filled with the accent color, and a selected day other than today is shown with an accent-color ring.
 - Days without pressure data are rendered as disabled and cannot be selected.
 - Swiping the strip left or right moves by week and keeps the selected weekday.
 - Swiping the list side left or right moves by day.
